@@ -1,0 +1,21 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html,
+body {
+    height: 100%;
+}
+
+body {
+    font-family: system-ui, Arial, sans-serif;
+    background: radial-gradient(circle at top, #1a1230, #07060f);
+    color: #fff;
+    overflow: hidden;
+}
+
+.app {
+    height: 100%;
+}

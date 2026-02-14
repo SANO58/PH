@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Secret Surprise</title>
+
+    <script type="importmap">
+    {
+    "imports": {
+        "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+        "three/examples/jsm/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+    }
+    }
+    </script>
+
+
+    <link rel="stylesheet" href="styles/base.css" />
+    <link rel="stylesheet" href="styles/gate.css">
+    <link rel="stylesheet" href="styles/stage1.css">
+    <link rel="stylesheet" href="styles/stage2.css">
+</head>
+
+<body>
+
+    <!-- ENTRY GATE -->
+    <div id="gate" class="gate">
+        <div class="gate-card">
+            <h1 class="gate-title">🔒 Secret Entry</h1>
+            <p class="gate-subtitle">Enter the secret code to unlock the surprise.</p>
+
+            <div class="gate-row">
+                <input id="codeInput" class="gate-input" type="password" placeholder="Secret code..."
+                    autocomplete="off" />
+                <button id="toggleCodeBtn" class="gate-toggle" type="button">Show</button>
+            </div>
+
+            <button id="unlockBtn" class="gate-btn">Unlock ✨</button>
+            <p id="gateMsg" class="gate-msg"></p>
+            <small class="gate-hint">Tip: This page is only for you 💛</small>
+        </div>
+    </div>
+
+    <!-- STAGE 1 UI -->
+    <div id="hud" class="hud hidden">
+        <div class="hud-top">
+            <div class="title">💛 Rotate the globe, then choose an emoji</div>
+            <div class="sub">Drag with mouse / swipe on phone</div>
+        </div>
+
+        <div class="emoji-row" id="emojiRow">
+        </div>
+    </div>
+
+    <!-- Stage 2 UI -->
+    <div id="s2-container" class="hidden">
+        <div id="s2-media-frame">
+            <video id="s2-video" controls>
+                <source src="scripts/assets/video/video.mp4" type="video/mp4">
+                Your browser does not support the video tag.
+            </video>
+            <!-- Controls -->
+            <div id="s2-controls">
+                <button id="s2-replay-btn" class="s2-btn">Play Again ↻</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 3D Canvas -->
+    <canvas id="c"></canvas>
+
+    <script type="module" src="scripts/main.js"></script>
+</body>
+
+</html>
